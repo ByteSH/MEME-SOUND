@@ -1,0 +1,161 @@
+/* Minimalist "AI-generated" look: Full white background, pure black text. */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #000000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Main page doesn't scroll, only the container does */
+}
+
+/* Header ~ 15% height */
+header {
+    height: 15vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+}
+
+header h1 {
+    font-weight: 800;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+/* Main soundboard taking remaining 85% */
+main {
+    height: 85vh;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.soundboard {
+    width: 100%;
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+    overflow-y: auto;
+    padding-right: 1rem; /* Space for custom scrollbar */
+    align-content: start; /* Keeps items at top if few */
+}
+
+/* Custom Scrollbar */
+.soundboard::-webkit-scrollbar {
+    width: 12px;
+}
+.soundboard::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+.soundboard::-webkit-scrollbar-thumb {
+    background-color: var(--text-color);
+    border-radius: 6px;
+    border: 2px solid var(--bg-color);
+}
+
+/* Responsive Grid */
+@media (max-width: 1200px) {
+    .soundboard { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 800px) {
+    .soundboard { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 500px) {
+    .soundboard { grid-template-columns: repeat(2, 1fr); }
+    header h1 { font-size: 1.8rem; }
+}
+
+/* Button Styles */
+.sound-btn {
+    height: 180px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.15s ease-out;
+    outline: none;
+    
+    /* Default (Paused): Depressed look */
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.1), inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+    transform: translateY(2px);
+    
+    /* Prevent text selection while clicking/holding */
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+/* Icon SVG */
+.icon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+}
+.icon {
+    width: 45px;
+    height: 45px;
+    fill: var(--text-color);
+    transition: transform 0.2s ease;
+}
+
+/* Active (Playing): Elevated look */
+.sound-btn.playing {
+    /* Prominent drop shadow and pop up */
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 1);
+    transform: translateY(-4px);
+    border-width: 3px;
+}
+.sound-btn.playing .icon {
+    transform: scale(1.1);
+}
+
+/* Holding (Looping): Pulsing border */
+@keyframes pulseBorder {
+    0% { border-color: var(--border-color); box-shadow: 0 0 0 0 rgba(0,0,0,0.7); }
+    50% { border-color: #555; box-shadow: 0 0 0 15px rgba(0,0,0,0); }
+    100% { border-color: var(--border-color); box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+
+.sound-btn.looping {
+    animation: pulseBorder 1s infinite;
+    /* Maintain elevated look while looping */
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 1);
+    transform: translateY(-4px);
+    border-width: 3px;
+}
